@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="studio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Glass UI Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+  </head>
+  <body>
+    <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+      <button
+        type="button"
+        class="theme-btn active"
+        data-theme-target="studio"
+        title="Light Studio"
+        aria-label="Light Studio theme"
+      >
+        <i class="fa-regular fa-sun"></i>
+      </button>
+      <button
+        type="button"
+        class="theme-btn"
+        data-theme-target="ice"
+        title="Soft Ice"
+        aria-label="Soft Ice theme"
+      >
+        <i class="fa-regular fa-snowflake"></i>
+      </button>
+      <button
+        type="button"
+        class="theme-btn"
+        data-theme-target="dark"
+        title="Deep Frost Dark"
+        aria-label="Deep Frost Dark theme"
+      >
+        <i class="fa-regular fa-moon"></i>
+      </button>
+    </div>
+
+    <main class="dashboard-wrapper" aria-label="Liquid Glass UI Dashboard">
+      <section
+        class="grid grid-cols-2 gap-4 sm:gap-5"
+        aria-label="Primary Actions"
+      >
+        <button
+          id="btnContinue"
+          type="button"
+          class="glass-btn btn-continue shimmer-sweep"
+        >
+          Continue
+        </button>
+        <button
+          id="btnCancel"
+          type="button"
+          class="glass-btn btn-cancel shimmer-sweep"
+        >
+          Cancel
+        </button>
+      </section>
+
+      <section aria-label="Search">
+        <div class="search-shell">
+          <i
+            class="fa-solid fa-magnifying-glass search-icon"
+            aria-hidden="true"
+          ></i>
+          <input
+            id="searchInput"
+            type="text"
+            class="search-input"
+            placeholder="Search"
+            autocomplete="off"
+            aria-label="Search recommendations"
+          />
+        </div>
+      </section>
+
+      <section class="row-split" aria-label="Timeframe and Notifications">
+        <div
+          id="segmentedControl"
+          class="segmented-track glass-surface"
+          data-active="today"
+          role="tablist"
+          aria-label="Timeframe selector"
+        >
+          <div class="segmented-indicator" aria-hidden="true"></div>
+          <button
+            id="tabToday"
+            type="button"
+            class="segmented-btn"
+            role="tab"
+            aria-selected="true"
+            data-period="today"
+          >
+            Today
+          </button>
+          <button
+            id="tabWeek"
+            type="button"
+            class="segmented-btn"
+            role="tab"
+            aria-selected="false"
+            data-period="week"
+          >
+            Week
+          </button>
+        </div>
+
+        <div class="toggle-group">
+          <button
+            id="toggleNotifications"
+            type="button"
+            class="glass-toggle"
+            role="switch"
+            aria-checked="true"
+            aria-labelledby="labelNotifications"
+          >
+            <span class="toggle-knob" aria-hidden="true"></span>
+          </button>
+          <span id="labelNotifications" class="toggle-label"
+            >Notifications</span
+          >
+        </div>
+      </section>
+      <section class="row-split" aria-label="Navigation and Toggle">
+        <nav class="nav-pill glass-surface" aria-label="Primary Navigation">
+          <button type="button" class="nav-tab active" data-nav="home">
+            Home
+          </button>
+          <span
+            class="nav-divider active-blue"
+            id="divAfterHome"
+            aria-hidden="true"
+          ></span>
+          <button type="button" class="nav-tab" data-nav="library">
+            Library
+          </button>
+          <span
+            class="nav-divider"
+            id="divAfterLibrary"
+            aria-hidden="true"
+          ></span>
+          <button type="button" class="nav-tab" data-nav="profile">
+            Profile
+          </button>
+        </nav>
+
+        <div class="toggle-group">
+          <button
+            id="toggleSecondary"
+            type="button"
+            class="glass-toggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Secondary Toggle"
+          >
+            <span class="toggle-knob" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+      <section
+        class="recommendations-card glass-surface shimmer-sweep"
+        aria-live="polite"
+      >
+        <div class="card-heading-row">
+          <h2 class="card-title">Recommendations</h2>
+          <span id="cardBadge" class="card-badge">Home · Today</span>
+        </div>
+        <p id="cardBody" class="card-body">
+          Latest updates in your feed, tailored recommendations, and curated
+          insights based on your activity today.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
